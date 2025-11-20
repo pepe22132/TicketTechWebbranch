@@ -1,0 +1,70 @@
+﻿@model testeTicketTech.Models.UsuarioModel
+
+@{
+    Layout = "_LayoutDeslogado";
+    ViewData["Title"] = "Cadastrar Usuário";
+    ViewData["FullWidth"] = true;
+}
+
+<main class="login-page">
+    <div class="login-container">
+        <div class="brand">
+            <div class="brand-icon">TT</div>
+            <h1 class="brand-title">TICKET TECH</h1>
+        </div>
+
+        <h2 class="text-white mb-3">Cadastrar Novo Usuário</h2>
+
+        <form asp-action="Create" method="post" class="mx-auto" style="max-width:600px;">
+            @Html.AntiForgeryToken()
+
+            <div class="form-group mb-3">
+                <label asp-for="Nome" class="form-label visually-hidden"></label>
+                <input asp-for="Nome" class="form-control form-control-lg input-dark" />
+                <span asp-validation-for="Nome" class="text-danger field-validation"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Login" class="form-label visually-hidden"></label>
+                <input asp-for="Login" class="form-control form-control-lg input-dark" />
+                <span asp-validation-for="Login" class="text-danger field-validation"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Email" class="form-label visually-hidden"></label>
+                <input asp-for="Email" class="form-control form-control-lg input-dark" />
+                <span asp-validation-for="Email" class="text-danger field-validation"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Endereco" class="form-label visually-hidden"></label>
+                <input asp-for="Endereco" class="form-control form-control-lg input-dark" />
+                <span asp-validation-for="Endereco" class="text-danger field-validation"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Perfil" class="form-label visually-hidden"></label>
+                <select asp-for="Perfil" class="form-select input-dark" asp-items="Html.GetEnumSelectList<testeTicketTech.Enums.PerfilEnum>()"></select>
+                <span asp-validation-for="Perfil" class="text-danger field-validation"></span>
+            </div>
+
+            <div class="form-group mb-4">
+                <label asp-for="Senha" class="form-label visually-hidden"></label>
+                <input asp-for="Senha" placeholder="Senha" class="form-control form-control-lg input-dark" type="password" />
+                <span asp-validation-for="Senha" class="text-danger field-validation"></span>
+            </div>
+
+            <div class="d-grid">
+                <button type="submit" class="btn btn-login">Salvar</button>
+            </div>
+
+            <div class="mt-3 text-center">
+                <a href="/Login/Index" class="link-create">Voltar para login</a>
+            </div>
+        </form>
+    </div>
+</main>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
